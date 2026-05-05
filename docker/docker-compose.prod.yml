@@ -1,6 +1,6 @@
 services:
-  rovno_dev_next_js_frontend:
-    container_name: rovno_dev_next_js_frontend
+  next_js:
+    container_name: next_js
     profiles: [ "prod" ]
     build:
       context: ../../${ORG_NAME}-frontend
@@ -11,7 +11,8 @@ services:
       - "traefik.http.services.frontend.loadbalancer.server.port=3000"
       - "traefik.http.routers.frontend.entrypoints=websecure"
       - "traefik.http.routers.frontend.tls.certresolver=myresolver"
-      - "traefik.http.routers.frontend.rule=Host(`rovno.dev`) || Host(`fake-api.rovno.dev`)"
+      - "traefik.http.routers.frontend.rule=Host(`rovno.dev`) ||
+        Host(`fake-api.rovno.dev`)"
 
   traefik:
     command:
@@ -24,7 +25,6 @@ services:
       - "443:443"
     volumes:
       - "./letsencrypt:/letsencrypt"
-
   # rovno_dev_auth:
   #   labels:
   #     - "traefik.http.routers.auth.entrypoints=websecure"

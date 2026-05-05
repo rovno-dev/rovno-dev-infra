@@ -5,7 +5,7 @@ services:
       - "--api.insecure=true"
       - "--entrypoints.web.address=:80"
     ports:
-      - "8080:8080"
+      - "${DEFAULT_PORT}:${DEFAULT_PORT}"
 
   rovno_dev_auth:
     build:

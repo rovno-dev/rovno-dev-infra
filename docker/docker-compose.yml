@@ -10,70 +10,65 @@ services:
       - "80:80"
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
-
   #
-  # Auth microservice
+  # Fake API microservice
   #
-  # rovno_dev_auth_db:
-  #   image: postgres:16
-  #   container_name: rovno_dev_auth_db
-  #   environment:
-  #     POSTGRES_USER: ${AUTH_DB_USER}
-  #     POSTGRES_PASSWORD: "${AUTH_DB_PASSWORD}"
-  #     POSTGRES_DB: "${AUTH_DB_NAME}"
-  #   ports:
-  #     - "${AUTH_DB_PORT}:${AUTH_DB_PORT}"
-  #   healthcheck:
-  #     test: [ "CMD-SHELL", "pg_isready -U ${AUTH_DB_USER} -d ${AUTH_DB_NAME}" ]
-  #     interval: 10s
-  #     timeout: 5s
-  #     retries: 5
-  #   volumes:
-  #     - db_data:/var/lib/postgresql/data/
+  fake_api_db:
+    image: postgres:16
+    container_name: fake_api_db
+    environment:
+      POSTGRES_USER: ${FAKE_API_DB_USER}
+      POSTGRES_PASSWORD: "${FAKE_API_DB_PASSWORD}"
+      POSTGRES_DB: "${FAKE_API_DB_NAME}"
+    ports:
+      - "${FAKE_API_DB_PORT}:${FAKE_API_DB_PORT}"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${FAKE_API_DB_USER} -d ${FAKE_API_DB_NAME}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - db_data:/var/lib/postgresql/data/
 
-  # rovno_dev_auth_migrations:
-  #   image: golang:1.25
-  #   container_name: rovno_dev_auth_migrations
-  #   volumes:
-  #     - ../../${ORG_NAME}-backend/services/auth/db/migrations:/db/migrations
-  #   working_dir: /db/migrations
-  #   depends_on:
-  #     rovno_dev_auth_db:
-  #       condition: service_healthy
-  #   environment:
-  #     DB_DSN: "${AUTH_DB_DSN}"
-  #   labels:
-  #     - "traefik.enable=false"
-  #   command: >
-  #     sh -c "go install github.com/pressly/goose/v3/cmd/goose@latest && goose
-  #     -dir /db/migrations postgres \"$$DB_DSN\" up"
+  fake_api_migrations:
+    build:
+      context: ../../fake-api/services/main
+      target: builder
+    container_name: fake_api_migrations
+    volumes:
+      - ../../fake-api/services/main:/app
+    environment:
+      - DB_URL=${FAKE_API_DB_DSN}
+    depends_on:
+      fake_api_db:
+        condition: service_healthy
+    command: [ "alembic", "upgrade", "head" ]
 
-  # rovno_dev_auth:
-  #   container_name: rovno_dev_auth
-  #   build:
-  #     context: ../../${ORG_NAME}-backend/services/auth
-  #     target: prod
-  #   working_dir: /app
-  #   depends_on:
-  #     rovno_dev_auth_db:
-  #       condition: service_healthy
-  #     rovno_dev_auth_migrations:
-  #       condition: service_started
-  #   labels:
-  #     - "traefik.enable=true"
-  #     - "traefik.http.routers.auth.rule=PathPrefix(`/api/auth`)"
-  #     - "traefik.http.services.auth.loadbalancer.server.port=${DEFAULT_PORT}"
-  #   environment:
-  #     GIN_MODE: "${GIN_MODE}"
-  #     DB_DRIVER: "${AUTH_DB_DRIVER}"
-  #     DB_HOST: "${AUTH_DB_HOST}"
-  #     DB_PORT: ${AUTH_DB_PORT}
-  #     DB_NAME: "${AUTH_DB_NAME}"
-  #     DB_USER: "${AUTH_DB_USER}"
-  #     DB_PASSWORD: "${AUTH_DB_PASSWORD}"
-  #     DB_SSLMODE: "${AUTH_DB_SSLMODE}"
-  #   ports:
-  #     - "${AUTH_PORT}:${DEFAULT_PORT}"
+  fake_api:
+    container_name: fake_api
+    build:
+      context: ../../fake-api/services/main
+      target: prod
+    working_dir: /app
+    depends_on:
+      fake_api_db:
+        condition: service_healthy
+      fake_api_migrations:
+        condition: service_started
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.fake_api.rule=Host(`${FAKE_API_HOST}`)"
+      - "traefik.http.services.fake_api.loadbalancer.server.port=${DEFAULT_PORT}"
+    environment:
+      DB_DRIVER: "${FAKE_API_DB_DRIVER}"
+      DB_HOST: "${FAKE_API_DB_HOST}"
+      DB_PORT: ${FAKE_API_DB_PORT}
+      DB_NAME: "${FAKE_API_DB_NAME}"
+      DB_USER: "${FAKE_API_DB_USER}"
+      DB_PASSWORD: "${FAKE_API_DB_PASSWORD}"
+      DB_SSLMODE: "${FAKE_API_DB_SSLMODE}"
+    ports:
+      - "${FAKE_API_PORT}:${DEFAULT_PORT}"
 
 volumes:
   db_data:
