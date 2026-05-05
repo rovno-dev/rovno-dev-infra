@@ -15,6 +15,9 @@ ifeq ($(PLATFORM),docker-compose)
     ifeq ($(ENV),dev)
         BASE_CMD += -f docker-compose.dev.yml
     endif
+		ifeq ($(ENV),prod)
+        BASE_CMD += -f docker-compose.prod.yml
+    endif
     CMD_UP      := $(BASE_CMD) up -d
     CMD_STOP    := $(BASE_CMD) stop
     CMD_REBUILD := $(BASE_CMD) up -d --build $(SERVICES) --force-recreate

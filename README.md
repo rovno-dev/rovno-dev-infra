@@ -76,7 +76,7 @@ cd  ../infra-repository-folder
     |-------------------|----------------------------------------------------------------|
     | Frontend          | http://localhost:3000                                          |
     | Backend - auth v0 | http://localhost/api/auth/v0/                                  |
-    | PSQL Database     | postgres://postgres:PASSWORD@db:5432/your-proj-name?sslmode=disable |
+    | PSQL Database     | postgres://postgres:PASSWORD@db:5432/rovno_dev?sslmode=disable |
 
     2) **Prod Version (Server-side)**
 
@@ -84,14 +84,14 @@ cd  ../infra-repository-folder
     |-------------------|----------------------------------------------------------------|
     | Frontend          | https://localhost                                              |
     | Backend - auth v0 | https://localhost/api/auth/v0                                  |
-    | PSQL Database     | postgres://postgres:PASSWORD@db:5432/your-proj-name?sslmode=require |
+    | PSQL Database     | postgres://postgres:PASSWORD@db:5432/rovno_dev?sslmode=require |
 
     3) **Prod Version (User View)**
 
     | Service           | URL                                      |
     |-------------------|------------------------------------------|
-    | Frontend          | https://your-proj-name.com/              |
-    | Backend - auth v0 | https://your-proj-name.com/api/auth/v0/  |
+    | Frontend          | https://rovno.dev/              |
+    | Backend - auth v0 | https://rovno.dev/api/auth/v0/  |
 
 ### Docker Compose Commands
 
@@ -214,7 +214,7 @@ cd  ../название-папки-с-кодом-инфраструктуры
     |-------------------|----------------------------------------------------------------|
     | Frontend          | http://localhost:3000                                          |
     | Backend - auth v0 | http://localhost/api/auth/v0/                                  |
-    | БД PSQL           | postgres://postgres:PASSWORD@db:5432/your-proj-name?sslmode=disable |
+    | БД PSQL           | postgres://postgres:PASSWORD@db:5432/rovno_dev?sslmode=disable |
 
     2) prod версия (с сервера)
 
@@ -222,14 +222,14 @@ cd  ../название-папки-с-кодом-инфраструктуры
     |-------------------|----------------------------------------------------------------|
     | Frontend          | https://localhost                                              |
     | Backend - auth v0 | https://localhost/api/auth/v0                                  |
-    | БД PSQL           | postgres://postgres:PASSWORD@db:5432/your-proj-name?sslmode=require |
+    | БД PSQL           | postgres://postgres:PASSWORD@db:5432/rovno_dev?sslmode=require |
 
     3) prod версия (как видит пользователь)
 
     | За что отвечает   | url                              |
     |-------------------|----------------------------------|
-    | Frontend          | https://your-proj-name.com/               |
-    | Backend - auth v0 | https://your-proj-name.com/api/auth/v0/   |
+    | Frontend          | https://rovno.dev/               |
+    | Backend - auth v0 | https://rovno.dev/api/auth/v0/   |
 
 ### Команды для docker compose
 
