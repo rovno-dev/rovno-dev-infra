@@ -12,7 +12,7 @@ services:
       - "traefik.http.routers.frontend.entrypoints=websecure"
       - "traefik.http.routers.frontend.tls.certresolver=myresolver"
       - "traefik.http.routers.frontend.rule=Host(`rovno.dev`) ||
-        Host(`fake-api.rovno.dev`) || Host(`i.rovno.dev`)""
+        Host(`fake-api.rovno.dev`) || Host(`i.rovno.dev`)"
 
   traefik:
     command:
